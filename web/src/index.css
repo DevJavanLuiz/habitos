@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* Tokens de cor: claro por padrão, escuro conforme o sistema. */
+:root {
+  --bg: #f5f3ff;
+  --surface: #ffffff;
+  --surface-2: #ece9fb;
+  --text: #1b1535;
+  --muted: #6d6890;
+  --border: #e2defa;
+  --accent: #7c5cff;
+  --accent-soft: #e9e4ff;
+  --danger: #e5484d;
+  --good: #22a06b;
+  --shadow: 0 6px 24px -10px rgb(60 40 160 / 0.28);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #100d20;
+    --surface: #1a1630;
+    --surface-2: #26213f;
+    --text: #f1eeff;
+    --muted: #a39dc7;
+    --border: #2f2950;
+    --accent: #9a82ff;
+    --accent-soft: #2b2450;
+    --danger: #ff6b70;
+    --good: #3ccf91;
+    --shadow: 0 6px 24px -10px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow-card: var(--shadow);
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Foco visível para quem navega por teclado */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Espaço para a barra de navegação inferior + área segura do iPhone */
+.pb-nav {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

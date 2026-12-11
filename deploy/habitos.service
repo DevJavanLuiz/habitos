@@ -1,0 +1,18 @@
+[Unit]
+Description=Habitos API + front
+After=network.target
+
+[Service]
+Type=simple
+User=habitos
+WorkingDirectory=/opt/habitos/api
+EnvironmentFile=/etc/habitos.env
+ExecStart=/usr/bin/node dist/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/habitos
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  avatarEmoji  String        @default("🙂")
+  createdAt    DateTime      @default(now())
+  habits       Habit[]
+  memberships  GroupMember[]
+}
+
+model Group {
+  id         String        @id @default(cuid())
+  name       String
+  inviteCode String        @unique
+  createdAt  DateTime      @default(now())
+  members    GroupMember[]
+}
+
+model GroupMember {
+  userId  String
+  groupId String
+  role    String @default("member") // owner | member
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group   Group  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([userId, groupId])
+}
+
+model Habit {
+  id        String    @id @default(cuid())
+  userId    String
+  name      String
+  emoji     String    @default("✅")
+  color     String    @default("#7c5cff")
+  weekdays  Int       @default(127) // máscara de bits: bit 0 = domingo ... bit 6 = sábado
+  archived  Boolean   @default(false)
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+  startDate String    @default("1970-01-01") // YYYY-MM-DD no fuso LOCAL do usuário (createdAt é UTC e engana à noite)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  checkins  Checkin[]
+
+  @@index([userId])
+}
+
+model Checkin {
+  id      String @id @default(cuid())
+  habitId String
+  date    String // YYYY-MM-DD
+  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+}
